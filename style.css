@@ -1,0 +1,120 @@
+
+
+body {
+    background-color: #f5f9f5;
+    min-height: 100vh;
+    padding-bottom: 30px;
+}
+
+.green {
+    background-color: #0f5132;
+}
+
+.navbar {
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 28px;
+}
+
+.bg-clorbg {
+    background-color: #f0fdf4;
+    border: 1px solid #d5e8d8;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.bg-clorbg i {
+    color: #0f5132;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.bg-clorbg h5 {
+    color: #555;
+    font-size: 16px;
+}
+
+.bg-clorbg h3 {
+    color: #0f5132;
+    font-weight: bold;
+}
+
+.input-search {
+    max-width: 100%;
+}
+
+/* Plant cards */
+.plant-card {
+    border: 1px solid #d5e8d8;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.plant-card:hover {
+    border-color: #0f5132;
+}
+
+.plant-image {
+    height: 190px;
+    object-fit: cover;
+}
+
+.name-plant {
+    color: #0f5132;
+    font-size: 21px;
+}
+
+.scientificName {
+    color: gray;
+    font-style: italic;
+}
+
+.plant-card p {
+    margin-bottom: 10px;
+}
+
+
+.btn-success {
+    background-color: #0f5132;
+    border-color: #0f5132;
+}
+
+.btn-success:hover {
+    background-color: #146c43;
+}
+
+
+dialog {
+    width: 450px;
+    max-width: 90%;
+    border: none;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dialog-header h4 {
+    color: #0f5132;
+}
+
+.dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}

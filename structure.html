@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloraDesk</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+<body class="container">
+  <!-- navbar -->
+
+  <nav class="navbar green">
+    <div class="container-fluid">
+
+      <div class="d-flex align-items-center gap-2">
+        <img src="resource/Capture d'écran 2026-11-30 185652.png" alt="Logo" width="40" height="40">
+
+        <span class="navbar-brand mb-0 h1 font-monospace">
+          FloraDesk
+        </span>
+      </div>
+
+
+      <!-- modal  -->
+
+      <!-- Button trigger modal -->
+      <button type="button" class="btn btn-success border border-2 border-white" data-bs-toggle="modal"
+        data-bs-target="#exampleModal">
+        <i class="fa-solid fa-plus"></i>
+        Ajouter une plante
+      </button>
+      <!-- Modal -->
+      <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">ajouter plante</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label">Plant name</label>
+                <input type="text" class="form-control" id="plantName" placeholder="Plant name" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Scientific name</label>
+                <input type="text" class="form-control" id="scientificName" placeholder="Scientific name" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="category" required>
+                  <option value="">Choose one...</option>
+                  <option value="Aromatique">Aromatique</option>
+                  <option value="Plante d'intérieur">Plante d'intérieur</option>
+                  <option value="Arbre fruitier">Arbre fruitier</option>
+                  <option value="Succulente">Succulente</option>
+                  <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Exposition</label>
+                <select class="form-select" id="exposition" required>
+                  <option value="">Choose one...</option>
+                  <option value="Mi-ombre">Mi-ombre</option>
+                  <option value="Plein soleil">Plein soleil</option>
+                  <option value="Lumière indirecte">Lumière indirecte</option>
+                  <option value="Ombre">Ombre</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Arrosage</label>
+                <select class="form-select" id="watering" required>
+                  <option value="">Choose one...</option>
+                  <option value="Fréquent">Fréquent</option>
+                  <option value="Modéré">Modéré</option>
+                  <option value="Faible">Faible</option>
+                </select>
+              </div>
+              <div class="row g-3">
+                <div class="col">
+                  <label class="form-label">Price (DH)</label>
+                  <input type="number" class="form-control" id="price" min="0" placeholder="Price" required>
+                </div>
+                <div class="col">
+                  <label class="form-label">Quantity</label>
+                  <input type="number" class="form-control" id="quantity" min="0" placeholder="Quantity" required>
+                </div>
+              </div>
+
+
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="submit" class="btn btn-success">Save changes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+  </nav>
+
+
+  <main class="container-fluid mt-4">
+
+    <!-- filter par category  -->
+
+    <div class="d-flex flex-column flex-md-row justify-content-evenly gap-3">
+
+      <div id="références" class="card bg-clorbg">
+        <div class="card-body">
+          <i class="fa-solid fa-seedling text-success"></i>
+          <h5>Nombre total de références</h5>
+          <h3 id="références">12</h3>
+        </div>
+      </div>
+
+      <div class="card bg-clorbg">
+        <div class="card-body">
+          <i class="fa-solid fa-box text-success"></i>
+          <h5>Quantité globale en stock</h5>
+          <h3 id="stocknumbre">250</h3>
+        </div>
+      </div>
+
+      <div class="card bg-clorbg">
+        <div class="card-body">
+          <i class="fa-solid fa-wallet text-success"></i>
+          <h5>Valeur totale de l'inventaire</h5>
+          <h3 id="inventaire">5 500 DH</h3>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- tri multiple -->
+
+    <div class="d-flex flex-column flex-md-row gap-3 mt-5 mb-4">
+
+      <div class="input-group flex-grow-1">
+        <span class="input-group-text">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </span>
+
+        <input type="search" class="form-control" id="searchPlant" placeholder="Rechercher une plante...">
+      </div>
+
+      <select class="form-select category-filter" id="filterCategory">
+        <option value="">Toutes les catégories</option>
+        <option value="Aromatique">Aromatique</option>
+        <option value="Plante d'intérieur">Plante d'intérieur</option>
+        <option value="Arbre fruitier">Arbre fruitier</option>
+        <option value="Succulente">Succulente</option>
+        <option value="Plante ornementale">Plante ornementale</option>
+      </select>
+
+      <select class="form-select category-filter" id="Tri-multi-critères">
+        <option value="">Tri multi criteire</option>
+        <option value="(A-Z)"> (A-Z)</option>
+        <option value="(Z-A)">(Z-A)</option>
+        <option value="Prix-croissant">Prix croissant</option>
+        <option value="Prix-decroissant">Prix decroissant</option>
+        <option value="Quantité-croissant">Quantité croissant</option>
+        <option value="Quantité-decroissant">Quantité decroissant</option>
+      </select>
+
+
+    </div>
+
+
+
+    <!-- cards -->
+    <div id="cards" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 gap-3">
+      
+            <!-- <div class="card plant-card">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="mt-2">Menthe Verte</h5>
+                    <p class="text-muted">Mentha spicata</p>
+                    <hr>
+                    <p><i class="fa-solid fa-box text-success"></i> Quantité : 46</p>
+                    <p><i class="fa-solid fa-tag text-success"></i> Prix : 15 DH</p>
+                    <p><i class="fa-solid fa-droplet text-success"></i> watering : Fréquent</p>
+                    <div class="d-flex gap-2 mt-auto">
+                        <button class="btn btn-success btn-sm">
+                            <i class="fa-solid fa-pen"></i> Modifier
+                        </button>
+                        <button class="btn btn-danger btn-sm">
+                            <i class="fa-solid fa-trash"></i> Supprimer
+                        </button>
+                    </div>
+                </div>
+            </div> -->
+
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
