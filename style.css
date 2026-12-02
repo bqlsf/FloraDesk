@@ -55,14 +55,6 @@ body {
     height: 100%;
 }
 
-.plant-card:hover {
-    border-color: #0f5132;
-}
-
-.plant-image {
-    height: 190px;
-    object-fit: cover;
-}
 
 .name-plant {
     color: #0f5132;
@@ -82,10 +74,6 @@ body {
 .btn-success {
     background-color: #0f5132;
     border-color: #0f5132;
-}
-
-.btn-success:hover {
-    background-color: #146c43;
 }
 
 
@@ -118,3 +106,24 @@ dialog::backdrop {
     gap: 10px;
     margin-top: 15px;
 }
+
+
+.sidebar {
+    background-color: #0f5132;
+    min-height: 100%;
+    color: white;
+}
+
+.sidebar-link {
+    text-decoration: none;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* .sidebar-link:hover,
+.sidebar-link.active {
+    background-color: #0f5132;
+    color: white;
+} */
