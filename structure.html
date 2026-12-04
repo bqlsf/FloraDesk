@@ -39,7 +39,7 @@
               <input type="hidden" name="id" id="id">
               <div class="modal-header">
                 <h1 class="modal-title fs-5" id="exampleModalLabel">ajouter plante</h1>
-                <button type="button" class="btn-close"  data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
               <div class="modal-body">
                 <div class="mb-3">
@@ -48,7 +48,8 @@
                 </div>
                 <div class="mb-3">
                   <label class="form-label">Scientific name</label>
-                  <input type="text" class="form-control" id="scientificName" name="scientificName" placeholder="Scientific name" required>
+                  <input type="text" class="form-control" id="scientificName" name="scientificName"
+                    placeholder="Scientific name" required>
                 </div>
                 <div class="mb-3">
                   <label class="form-label">Category</label>
@@ -87,7 +88,8 @@
                   </div>
                   <div class="col">
                     <label class="form-label">Quantity</label>
-                    <input type="text" class="form-control" id="quantity" name="quantity"  placeholder="Quantity" required>
+                    <input type="text" class="form-control" id="quantity" name="quantity" placeholder="Quantity"
+                      required>
                   </div>
                 </div>
               </div>
@@ -180,58 +182,49 @@
 
         </div>
 
-<!-- METEO CARD -->
-<div class="col-12 col-lg-3">
-  <div class="card meteo-card h-100">
-    <div class="card-body">
 
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="fw-bold mb-0">
-          <i class="fa-solid fa-location-dot me-2"></i>
-           <div class="mb-3">
-                  <label class="form-label">Météo </label>
-                  <input type="text" class="form-control" id="cityname" name="cityname" placeholder="city name" required>
+        <div class="col-12 col-lg-3 meteo-card">
+          <div class="card meteo-card h-100">
+            <div class="card-body">
+
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">
+
+                  <div class="mb-3">
+                    <label class="form-label"><i class="fa-solid fa-location-dot me-2"></i>Météo </label>
+                    <input type="text" class="form-control" id="cityname" name="cityname" placeholder="city name"
+                      required>
+                  </div>
+                </h5>
+
+                <button class="btn btn-sm text-dark" id="refreshMeteo">
+
+                </button>
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between">
+
+                <div class="d-flex align-items-center gap-2">
+
+
+                  <div>
+                    <h2 id="temperature" class="fw-bold mb-0"></h2>
+
+                  </div>
                 </div>
-        </h5>
 
-        <button class="btn btn-sm text-dark" id="refreshMeteo">
-          <!-- <i class="fa-solid fa-rotate"></i> -->
-        </button>
-      </div>
+                <div class="meteo-details">
+                  <i class="fa-solid fa-wind me-2"></i>
+                  <p id="wind">
 
-      <div class="d-flex align-items-center justify-content-between">
+                  </p>
+                </div>
 
-        <div class="d-flex align-items-center gap-2">
-          <!-- <i class="fa-solid fa-sun meteo-sun"></i> -->
+              </div>
 
-          <div>
-            <h2 id="temperature" class="fw-bold mb-0"></h2>
-           
+            </div>
           </div>
         </div>
-
-        <div class="meteo-details">
-          <i class="fa-solid fa-wind me-2"></i>
-          <p id="wind">
-          
-          </p>
-
-          <i class="fa-solid fa-droplet me-2"></i>
-          <p id="rain">
-            
-          </p>
-        </div>
-
-      </div>
-
-      <div class="irrigation-message mt-3">
-        <!-- <i class="fa-solid fa-leaf me-2"></i> -->
-        Conditions idéales pour l'arrosage !
-      </div>
-
-    </div>
-  </div>
-</div>
 
 
 
@@ -266,28 +259,9 @@
 
         </div>
 
-        <!-- CARDS -->
+
         <div id="cards" class="row row-cols-1 row-cols-md-2 row-cols-lg-4 gap-3">
 
-          <!-- <div class="card plant-card">
-        <div class="card-body d-flex flex-column">
-          <h5 class="mt-2">Menthe Verte</h5>
-                    <p class="text-muted">Mentha spicata</p>
-                      <span class="badge bg-success align-self-start">Aromatique</span>
-                      <hr>
-                      <p><i class="fa-solid fa-box text-success"></i> Quantité : 46</p>
-                      <p><i class="fa-solid fa-tag text-success"></i> Prix : 15 DH</p>
-                      <p><i class="fa-solid fa-droplet text-success"></i> watering : Fréquent</p>
-                      <div class="d-flex gap-2 mt-auto">
-                        <button class="btn btn-success btn-sm">
-                          <i class="fa-solid fa-pen"></i> Modifier
-                        </button>
-                        <button class="btn btn-danger btn-sm">
-                            <i class="fa-solid fa-trash"></i> Supprimer
-                          </button>
-                        </div>
-                      </div>
-                    </div> -->
         </div>
 
       </div>
@@ -295,10 +269,10 @@
 
     </div>
 
-    
+
   </main>
   <script src="script.js"></script>
-<script src="meteo.js"></script>
+  <script src="meteo.js"></script>
 
 </body>
 

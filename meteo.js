@@ -29,8 +29,8 @@ function fetchmeteo(latitude, longitude) {
             list = data.current
             temperature.textContent = `${list.temperature_2m} °C`
             wind.textContent = `${list.wind_speed_10m} km/h`
-            rain.textContent = `${liste.rain} mm`
-            console.log(list)
+          
+          
         })
 
 

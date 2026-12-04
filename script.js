@@ -1,21 +1,5 @@
 
 
-    // fetch("https://geocoding-api.open-meteo.com/v1/search?name=berlin&count=10&language=en&format=json")
-    // .then(reponse => { return reponse.json();
-    // })
-    // .then(data => data.results)
-    // .then(result => {
-    //     console.log(result)})
-        
-//   fetch("https://api.open-meteo.com/v1/forecast?latitude=34.0132&longitude=-6.8326&hourly=rain,wind_speed_80m,temperature_80m&current=temperature_2m,precipitation,rain")
-//   .then(reponse => reponse.json())
-//   .then(data => console.log(data))
-
-
-
-
-
-
 let cards = document.getElementById("cards");
 let stock = document.getElementById("stocknumbre");
 let inventaire = document.getElementById("inventaire");
@@ -25,7 +9,6 @@ let search = document.getElementById("search")
 let filterCategory = document.getElementById("filterCategory");
 
 let triLMultiCritères = document.getElementById("tri-multi-critères")
-
 
 let plants = [];
 async function fetchData() {
@@ -220,11 +203,12 @@ function validationplant(plant) {
     validationselection({ name: "Arrosage", value: plant.watering })
     validationnumber({ name: "quantity", value: plant.quantity })
     validationnumber({ name: "price", value: plant.price })
+
     return true;
 }
 
 function validationselection(str) {
-    if (str.value === "0") throw new Error(str.name + "select une choix");
+    if (str.value === "0") throw new Error("select une choix" + str.name);
 }
 
 function validationnumber(nbr) {
@@ -241,11 +225,11 @@ function validationnames(str) {
 
 function modificationplant(event) {
 
-    // console.log("jjjj")
     let id = event.currentTarget.id;
+
     let idplant = getplantByid(id)
 
-    // console.log(idplant)
+
 
     form.id.value = idplant.id;
     form.plantName.value = idplant.name;
@@ -255,6 +239,7 @@ function modificationplant(event) {
     form.exposition.value = idplant.exposition;
     form.price.value = idplant.price;
     form.watering.value = idplant.watering;
+
 
 }
 
@@ -311,14 +296,18 @@ function filtrerlescategorie() {
 filtrerlescategorie()
 
 function rechercheplant() {
-    search.addEventListener("input", search => {
-        let recherche = search.target.value;
-        let result = plants.filter(plant => recherche == plant.name)
-        afichercards(result)
+    search.addEventListener("input", event => {
+        let recherche = event.target.value.toLowerCase();
 
-    })
+        let result = plants.filter(plant =>
+            plant.name.toLowerCase().includes(recherche) ||
+            plant.scientificName.toLowerCase().includes(recherche)
+        );
+
+        afichercards(result);
+    });
 }
-rechercheplant()
+rechercheplant();
 
 function updateInterface() {
     afichercards(plants);
@@ -334,12 +323,12 @@ function tri() {
         if (tri == "0") {
             afichercards(plants)
 
-        } if(tri == "(A-Z)"){
+        } if (tri == "(A-Z)") {
             triAZ(plants)
             afichercards(plants)
             console.log(plants)
-        }else if(tri == "(Z-A)"){
-             triZA(plants)
+        } else if (tri == "(Z-A)") {
+            triZA(plants)
             afichercards(plants)
             console.log(plants)
         }
@@ -348,18 +337,18 @@ function tri() {
             afichercards(plants)
             // console.log(plants);
 
-        }else if(tri == "Prix-decroissant"){
-            tridecroissanteprice(plants) 
+        } else if (tri == "Prix-decroissant") {
+            tridecroissanteprice(plants)
             afichercards(plants)
             // console.log(plants);
-            
+
         }
         else if (tri == "Quantité-croissant") {
             tricroissantequantity(plants)
             afichercards(plants)
             // console.log(plants);
 
-        }else if (tri == "Quantité-decroissant") {
+        } else if (tri == "Quantité-decroissant") {
             tridecroissantequantity(plants)
             afichercards(plants)
             // console.log(plants);
@@ -369,13 +358,13 @@ function tri() {
 }
 tri()
 
-function  triAZ(plants){
-    let result = plants.sort((a,b)=> a.name.localeCompare(b.name)) 
+function triAZ(plants) {
+    let result = plants.sort((a, b) => a.name.localeCompare(b.name))
 
     return result;
 }
-function  triZA(plants){
-    let result = plants.sort((a,b)=> b.name.localeCompare(a.name)) 
+function triZA(plants) {
+    let result = plants.sort((a, b) => b.name.localeCompare(a.name))
 
     return result;
 }
@@ -389,12 +378,12 @@ function tricroissantequantity(plants) {
     return result
 }
 
-function tridecroissanteprice(plants){
+function tridecroissanteprice(plants) {
     let result = plants.sort((a, b) => b.price - a.price)
     return result;
 }
 
-function tridecroissantequantity(plants){
+function tridecroissantequantity(plants) {
     let result = plants.sort((a, b) => b.quantity - a.quantity)
     return result;
 }
