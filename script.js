@@ -326,14 +326,68 @@ function tri() {
         let result = []
         if (tri == "0") {
             afichercards(plants)
-        } else if (tri == "(A-Z)") {
+
+        } if(tri == "(A-Z)"){
+            triAZ(plants)
+            afichercards(plants)
+            console.log(plants)
+        }else if(tri == "(Z-A)"){
+             triZA(plants)
+            afichercards(plants)
+            console.log(plants)
+        }
+        else if (tri == "Prix-croissant") {
+            tricroissanteprice(plants)
+            afichercards(plants)
+            // console.log(plants);
+
+        }else if(tri == "Prix-decroissant"){
+            tridecroissanteprice(plants) 
+            afichercards(plants)
+            // console.log(plants);
             
-        } 
+        }
+        else if (tri == "Quantité-croissant") {
+            tricroissantequantity(plants)
+            afichercards(plants)
+            // console.log(plants);
+
+        }else if (tri == "Quantité-decroissant") {
+            tridecroissantequantity(plants)
+            afichercards(plants)
+            // console.log(plants);
+
+        }
     })
 }
 tri()
 
-function tricroissante(nbr){
-    let tab =[];
-    plants
+function  triAZ(plants){
+    let result = plants.sort((a,b)=> a.name.localeCompare(b.name)) 
+
+    return result;
+}
+function  triZA(plants){
+    let result = plants.sort((a,b)=> b.name.localeCompare(a.name)) 
+
+    return result;
+}
+function tricroissanteprice(plants) {
+    let result = plants.sort((a, b) => a.price - b.price);
+    return result
+
+}
+function tricroissantequantity(plants) {
+    let result = plants.sort((a, b) => a.quantity - b.quantity);
+    return result
+}
+
+function tridecroissanteprice(plants){
+    let result = plants.sort((a, b) => b.price - a.price)
+    return result;
+}
+
+function tridecroissantequantity(plants){
+    let result = plants.sort((a, b) => b.quantity - a.quantity)
+    return result;
 }
