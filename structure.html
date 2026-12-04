@@ -188,7 +188,10 @@
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h5 class="fw-bold mb-0">
           <i class="fa-solid fa-location-dot me-2"></i>
-          Météo à Rabat
+           <div class="mb-3">
+                  <label class="form-label">Météo </label>
+                  <input type="text" class="form-control" id="cityname" name="cityname" placeholder="city name" required>
+                </div>
         </h5>
 
         <button class="btn btn-sm text-dark" id="refreshMeteo">
@@ -202,20 +205,20 @@
           <!-- <i class="fa-solid fa-sun meteo-sun"></i> -->
 
           <div>
-            <h2 class="fw-bold mb-0">24°C</h2>
-            <p class="fw-semibold mb-0">Ensoleillé</p>
+            <h2 id="temperature" class="fw-bold mb-0"></h2>
+           
           </div>
         </div>
 
         <div class="meteo-details">
-          <p>
-            <i class="fa-solid fa-wind me-2"></i>
-            12 km/h
+          <i class="fa-solid fa-wind me-2"></i>
+          <p id="wind">
+          
           </p>
 
-          <p>
-            <i class="fa-solid fa-droplet me-2"></i>
-            0 mm
+          <i class="fa-solid fa-droplet me-2"></i>
+          <p id="rain">
+            
           </p>
         </div>
 
@@ -292,8 +295,10 @@
 
     </div>
 
+    
   </main>
   <script src="script.js"></script>
+<script src="meteo.js"></script>
 
 </body>
 
