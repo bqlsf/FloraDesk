@@ -332,3 +332,8 @@ function tri() {
     })
 }
 tri()
+
+function tricroissante(nbr){
+    let tab =[];
+    plants
+}
