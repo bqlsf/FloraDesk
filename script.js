@@ -3,8 +3,13 @@
 let cards = document.getElementById("cards");
 let stock = document.getElementById("stocknumbre");
 let inventaire = document.getElementById("inventaire");
-let references = document.getElementById("refences");
+let references = document.getElementById("references");
 const form = document.forms["ajouter"];
+let search = document.getElementById("search")
+let filterCategory = document.getElementById("filterCategory");
+
+let triLMultiCritères = document.getElementById("tri-multi-critères")
+
 
 let plants = [];
 async function fetchData() {
@@ -22,7 +27,9 @@ async function fetchData() {
                 afichercards(plants);
                 calculstock(plants);
                 calculInventaire(plants);
-                // console.log(tab)
+                totalreference(plants)
+
+                // console.log(plants)
             })
     }
     catch (erreur) {
@@ -32,15 +39,30 @@ async function fetchData() {
 fetchData();
 
 
+
 function afichercards(plants) {
+
+
     cards.replaceChildren();
+
     plants.forEach(plant => {
-        createcard(plant.name, plant.scientificName, plant.category, plant.quantity, plant.exposition, plant.price, plant.watering)
+        createcard(
+            plant.id,
+            plant.name,
+            plant.scientificName,
+            plant.category,
+            plant.quantity,
+            plant.exposition,
+            plant.price,
+            plant.watering
+        );
     });
+
+    eventHandller("update", modificationplant);
+    eventHandller("delete", suprisionplant);
 }
 
-
-function createcard(name, namescientifi, category, quantity, exposition, price, water) {
+function createcard(id, name, namescientifi, category, quantity, exposition, price, water) {
     const div1 = document.createElement("div");
     div1.classList.add("card", "plant-card");
     cards.appendChild(div1);
@@ -88,47 +110,70 @@ function createcard(name, namescientifi, category, quantity, exposition, price, 
     divbtn.classList.add("d-flex", "gap-2", "mt-auto");
     div2.appendChild(divbtn);
 
+    const updateBtn = document.createElement("button");
 
-    const btn1 = document.createElement("button");
-    btn1.classList.add("btn", "btn-success", "btn-sm");
-    btn1.textContent = "Modifier"
-    divbtn.appendChild(btn1);
+    updateBtn.classList.add("btn", "btn-success", "btn-sm", "update");
 
-    const btn2 = document.createElement("button");
-    btn2.classList.add("btn", "btn-danger", "btn-sm");
-    btn2.textContent = "Suprimer"
-    divbtn.appendChild(btn2);
+    updateBtn.setAttribute("id", id);
+    updateBtn.setAttribute("data-bs-toggle", "modal");
+    updateBtn.setAttribute("data-bs-target", "#exampleModal");
 
+    updateBtn.textContent = "Modifier";
+
+    divbtn.appendChild(updateBtn);
+
+    // const updateBtn = document.createElement("button");
+    // updateBtn.classList.add("btn", "btn-success", "btn-sm", "update");
+    // updateBtn.setAttribute("id", id);
+    // updateBtn.textContent = "Modifier"
+    // divbtn.appendChild(updateBtn);
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("btn", "btn-danger", "btn-sm", "delete");
+    deleteBtn.setAttribute("id", id);
+    deleteBtn.textContent = "Supprimer"
+    divbtn.appendChild(deleteBtn);
 }
 
 function contitewarning(nbr, stock) {
-    if (nbr < 5) {
+    if (nbr <= 5) {
         stock.classList.add("badge", "bg-danger", "align-self-start");
-        stock.textContent = "indisponible";
-    }else {
+        stock.textContent = "Stock critique";
+    } else {
         stock.classList.add("badge", "bg-success", "align-self-start");
         stock.textContent = "disponible"
     }
 }
 
-function calculstock(tab) {
-    let total = tab.reduce((total, plant) => {
+function calculstock(plants) {
+    let total = plants.reduce((total, plant) => {
         return total + plant.quantity;
     }, 0);
-
-
     stock.textContent = total;
 }
-function calculInventaire(tab) {
-    let total = tab.reduce((total, plant) => {
+function calculInventaire(plants) {
+    let total = plants.reduce((total, plant) => {
         return total + (plant.quantity * plant.price);
     }, 0);
-
     inventaire.textContent = total;
 }
 
+function totalreference(plants) {
+    let total = plants.length
+    // console.log(total)
+    references.textContent = total;
+}
+let number = 120;
+function handlingid(nbr) {
+    if (nbr) {
+        return nbr;
+    } else {
+        return `plt-${++number}`
+    }
+}
 form.addEventListener("submit", event => {
     event.preventDefault();
+    let id = form.id.value;
     let plantName = form.plantName.value;
     let scientificName = form.scientificName.value;
     let category = form.category.value;
@@ -136,40 +181,159 @@ form.addEventListener("submit", event => {
     let exposition = form.exposition.value;
     let price = Number(form.price.value);
     let watering = form.watering.value;
-    ajouterplant(plantName, scientificName, category, quantity, exposition, price, watering);
-
+    ajouterplant(id, plantName, scientificName, category, quantity, exposition, price, watering);
 })
 
-function ajouterplant(name, scientificName, category, quantity, exposition, price, watering) {
-    let plant = { name, scientificName, category, quantity, exposition, price, watering }
+function ajouterplant(id, name, scientificName, category, quantity, exposition, price, watering) {
+
+    if (id) {
+
+        saveUpdate();
+        return;
+
+    }
+    let newid = handlingid();
+
+
+    let plant = { id: newid, name, scientificName, category, quantity, exposition, price, watering }
     console.log(plant)
-    if(validationplant(plant)){
+    if (validationplant(plant)) {
         plants.push(plant);
-        afichercards(plants);
-        console.log(plants);
+        updateInterface();
+        form.reset();
+        // console.log(plants);
     }
 }
 
+
 function validationplant(plant) {
-    validationnames({ name: "plant name", value: plant.plantName })
-    validationnames({ name: "scientificName", value: plant.scientificName })
-    validationselection({ name: "Category", value: plant.category })
-    validationselection({ name: "Exposition", value: plant.exposition })
-    validationselection({ name: "Arrosage", value: plant.watering })
-    validationnumber({ name: "quantity", value: plant.quantity })
-    validationnumber({ name: "price", value: plant.price })
+    // validationnames({ name: "plant name", value: plant.name })
+    // validationnames({ name: "scientificName", value: plant.scientificName })
+    // validationselection({ name: "Category", value: plant.category })
+    // validationselection({ name: "Exposition", value: plant.exposition })
+    // validationselection({ name: "Arrosage", value: plant.watering })
+    // validationnumber({ name: "quantity", value: plant.quantity })
+    // validationnumber({ name: "price", value: plant.price })
     return true;
 }
 
 function validationselection(str) {
     if (str.value === "0") throw new Error(str.name + "select une choix");
 }
+
 function validationnumber(nbr) {
-    let numberRegex = /^\d+$/
-    if ((!numberRegex.test(nbr.value)) || (nbr > 0)) throw new Error(nbr.name + " is not valid");
+    let numberRegex = /^\d+(\.\d+)?$/
+    if (!numberRegex.test(nbr.value)) throw new Error(nbr.name + " is not valid");
 }
+
 function validationnames(str) {
-    // let namesRegex = /^[A-Z][a-z]+( [A-Z][a-z]+)?$/
-    // if (!namesRegex.test(str.value)) throw new Error(str.name + " is not valid");
-    return true
+    let namesRegex = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'-]*$/
+    if (!namesRegex.test(str.value)) throw new Error(str.name + " is not valid");
+
+}
+
+
+function modificationplant(event) {
+
+    // console.log("jjjj")
+    let id = event.currentTarget.id;
+    let idplant = getplantByid(id)
+
+    // console.log(idplant)
+
+    form.id.value = idplant.id;
+    form.plantName.value = idplant.name;
+    form.scientificName.value = idplant.scientificName;
+    form.category.value = idplant.category;
+    form.quantity.value = idplant.quantity;
+    form.exposition.value = idplant.exposition;
+    form.price.value = idplant.price;
+    form.watering.value = idplant.watering;
+
+}
+
+function eventHandller(elementClass, handller) {
+    document.querySelectorAll(`.${elementClass}`).forEach(element =>
+        element.addEventListener("click", handller)
+    )
+}
+
+function getplantByid(id) {
+    return plants.find(plant => plant.id == id);
+}
+
+function saveUpdate() {
+    let plant = getplantByid(form.id.value);
+
+    plant.name = form.name.value;
+    plant.scientificName = form.scientificName.value;
+    plant.category = form.category.value;
+    plant.quantity = Number(form.quantity.value);
+    plant.exposition = form.exposition.value;
+    plant.price = Number(form.price.value);
+    plant.watering = form.watering.value;
+
+
+    updateInterface();
+    form.reset();
+}
+
+function suprisionplant(event) {
+    let id = event.currentTarget.id;
+    let index = plants.findIndex(plant => plant.id == id);
+    if (index != -1) {
+        plants.splice(index, 1);
+        updateInterface()
+        // console.log(plants)
+    }
+}
+
+function filtrerlescategorie() {
+
+    filterCategory.addEventListener("change", choix => {
+        let category = choix.target.value;
+        if (category === "0") {
+            afichercards(plants)
+        } else {
+            let result = plants.filter(plant => category == plant.category)
+            afichercards(result)
+        }
+
+    })
+}
+filtrerlescategorie()
+
+function rechercheplant() {
+    search.addEventListener("input", search => {
+        let recherche = search.target.value;
+        let result = plants.filter(plant => recherche == plant.name)
+        afichercards(result)
+
+    })
+}
+rechercheplant()
+
+function updateInterface() {
+    afichercards(plants);
+    calculstock(plants);
+    calculInventaire(plants);
+    totalreference(plants);
+}
+
+function tri() {
+    triLMultiCritères.addEventListener("change", choix => {
+        let tri = choix.target.value
+        let result = []
+        if (tri == "0") {
+            afichercards(plants)
+        } else if (tri == "(A-Z)") {
+            
+        } 
+    })
+}
+tri()
+
+function tricroissante(nbr){
+    let tab =[];
+    plants
 }

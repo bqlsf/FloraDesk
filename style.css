@@ -127,3 +127,50 @@ dialog::backdrop {
     background-color: #0f5132;
     color: white;
 } */
+
+
+
+/* METEO CARD */
+
+.meteo-card {
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #c7e8ff, #e8f6ff);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.meteo-card .card-body {
+    padding: 18px;
+}
+
+.meteo-card h5 {
+    font-size: 16px;
+    color: #173e35;
+}
+
+.meteo-sun {
+    font-size: 55px;
+    color: #ffc107;
+}
+
+.meteo-details {
+    border-left: 2px solid rgba(0, 0, 0, 0.15);
+    padding-left: 15px;
+}
+
+.meteo-details p {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.irrigation-message {
+    background: #d8f4d9;
+    color: #17632e;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}

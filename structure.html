@@ -36,6 +36,7 @@
           <div class="modal-content">
             <form id="form" name="ajouter" class="form">
 
+              <input type="hidden" name="id" id="id">
               <div class="modal-header">
                 <h1 class="modal-title fs-5" id="exampleModalLabel">ajouter plante</h1>
                 <button type="button" class="btn-close"  data-bs-dismiss="modal" aria-label="Close"></button>
@@ -43,7 +44,7 @@
               <div class="modal-body">
                 <div class="mb-3">
                   <label class="form-label">Plant name</label>
-                  <input type="text" class="form-control" id="plantName" name="plantName" placeholder="Plant name" required>
+                  <input type="text" class="form-control" id="name" name="plantName" placeholder="Plant name" required>
                 </div>
                 <div class="mb-3">
                   <label class="form-label">Scientific name</label>
@@ -179,6 +180,56 @@
 
         </div>
 
+<!-- METEO CARD -->
+<div class="col-12 col-lg-3">
+  <div class="card meteo-card h-100">
+    <div class="card-body">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">
+          <i class="fa-solid fa-location-dot me-2"></i>
+          Météo à Rabat
+        </h5>
+
+        <button class="btn btn-sm text-dark" id="refreshMeteo">
+          <!-- <i class="fa-solid fa-rotate"></i> -->
+        </button>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-between">
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- <i class="fa-solid fa-sun meteo-sun"></i> -->
+
+          <div>
+            <h2 class="fw-bold mb-0">24°C</h2>
+            <p class="fw-semibold mb-0">Ensoleillé</p>
+          </div>
+        </div>
+
+        <div class="meteo-details">
+          <p>
+            <i class="fa-solid fa-wind me-2"></i>
+            12 km/h
+          </p>
+
+          <p>
+            <i class="fa-solid fa-droplet me-2"></i>
+            0 mm
+          </p>
+        </div>
+
+      </div>
+
+      <div class="irrigation-message mt-3">
+        <!-- <i class="fa-solid fa-leaf me-2"></i> -->
+        Conditions idéales pour l'arrosage !
+      </div>
+
+    </div>
+  </div>
+</div>
+
 
 
         <div class="d-flex flex-column flex-md-row gap-3 mt-5 mb-4 rechercheEtFilter">
@@ -188,11 +239,11 @@
               <i class="fa-solid fa-magnifying-glass"></i>
             </span>
 
-            <input type="search" class="form-control" id="searchPlant" placeholder="Rechercher une plante...">
+            <input type="search" class="form-control" id="search" placeholder="Rechercher une plante...">
           </div>
 
           <select class="form-select category-filter" id="filterCategory">
-            <option value="">Toutes les catégories</option>
+            <option value="0">Toutes les catégories</option>
             <option value="Aromatique">Aromatique</option>
             <option value="Plante d'intérieur">Plante d'intérieur</option>
             <option value="Arbre fruitier">Arbre fruitier</option>
@@ -200,8 +251,8 @@
             <option value="Plante ornementale">Plante ornementale</option>
           </select>
 
-          <select class="form-select category-filter" id="Tri-multi-critères">
-            <option value="">Tri multi critères</option>
+          <select class="form-select category-filter" id="tri-multi-critères">
+            <option value="0">Tri multi critères</option>
             <option value="(A-Z)">A-Z</option>
             <option value="(Z-A)">Z-A</option>
             <option value="Prix-croissant">Prix croissant</option>
