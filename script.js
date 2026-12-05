@@ -10,7 +10,6 @@ let filterCategory = document.getElementById("filterCategory");
 
 let triLMultiCritères = document.getElementById("tri-multi-critères")
 
-
 let plants = [];
 async function fetchData() {
     try {
@@ -113,20 +112,11 @@ function createcard(id, name, namescientifi, category, quantity, exposition, pri
     const updateBtn = document.createElement("button");
 
     updateBtn.classList.add("btn", "btn-success", "btn-sm", "update");
-
     updateBtn.setAttribute("id", id);
     updateBtn.setAttribute("data-bs-toggle", "modal");
     updateBtn.setAttribute("data-bs-target", "#exampleModal");
-
     updateBtn.textContent = "Modifier";
-
     divbtn.appendChild(updateBtn);
-
-    // const updateBtn = document.createElement("button");
-    // updateBtn.classList.add("btn", "btn-success", "btn-sm", "update");
-    // updateBtn.setAttribute("id", id);
-    // updateBtn.textContent = "Modifier"
-    // divbtn.appendChild(updateBtn);
 
     const deleteBtn = document.createElement("button");
     deleteBtn.classList.add("btn", "btn-danger", "btn-sm", "delete");
@@ -205,20 +195,20 @@ function ajouterplant(id, name, scientificName, category, quantity, exposition, 
     }
 }
 
-
 function validationplant(plant) {
-    // validationnames({ name: "plant name", value: plant.name })
-    // validationnames({ name: "scientificName", value: plant.scientificName })
-    // validationselection({ name: "Category", value: plant.category })
-    // validationselection({ name: "Exposition", value: plant.exposition })
-    // validationselection({ name: "Arrosage", value: plant.watering })
-    // validationnumber({ name: "quantity", value: plant.quantity })
-    // validationnumber({ name: "price", value: plant.price })
+    validationnames({ name: "plant name", value: plant.name })
+    validationnames({ name: "scientificName", value: plant.scientificName })
+    validationselection({ name: "Category", value: plant.category })
+    validationselection({ name: "Exposition", value: plant.exposition })
+    validationselection({ name: "Arrosage", value: plant.watering })
+    validationnumber({ name: "quantity", value: plant.quantity })
+    validationnumber({ name: "price", value: plant.price })
+
     return true;
 }
 
 function validationselection(str) {
-    if (str.value === "0") throw new Error(str.name + "select une choix");
+    if (str.value === "0") throw new Error("select une choix" + str.name);
 }
 
 function validationnumber(nbr) {
@@ -235,11 +225,11 @@ function validationnames(str) {
 
 function modificationplant(event) {
 
-    // console.log("jjjj")
     let id = event.currentTarget.id;
+
     let idplant = getplantByid(id)
 
-    // console.log(idplant)
+
 
     form.id.value = idplant.id;
     form.plantName.value = idplant.name;
@@ -249,6 +239,7 @@ function modificationplant(event) {
     form.exposition.value = idplant.exposition;
     form.price.value = idplant.price;
     form.watering.value = idplant.watering;
+
 
 }
 
@@ -282,6 +273,7 @@ function suprisionplant(event) {
     let id = event.currentTarget.id;
     let index = plants.findIndex(plant => plant.id == id);
     if (index != -1) {
+        confirm("are you sure !");
         plants.splice(index, 1);
         updateInterface()
         // console.log(plants)
@@ -304,14 +296,18 @@ function filtrerlescategorie() {
 filtrerlescategorie()
 
 function rechercheplant() {
-    search.addEventListener("input", search => {
-        let recherche = search.target.value;
-        let result = plants.filter(plant => recherche == plant.name)
-        afichercards(result)
+    search.addEventListener("input", event => {
+        let recherche = event.target.value.toLowerCase();
 
-    })
+        let result = plants.filter(plant =>
+            plant.name.toLowerCase().includes(recherche) ||
+            plant.scientificName.toLowerCase().includes(recherche)
+        );
+
+        afichercards(result);
+    });
 }
-rechercheplant()
+rechercheplant();
 
 function updateInterface() {
     afichercards(plants);
@@ -326,14 +322,68 @@ function tri() {
         let result = []
         if (tri == "0") {
             afichercards(plants)
-        } else if (tri == "(A-Z)") {
-            
-        } 
+
+        } if (tri == "(A-Z)") {
+            triAZ(plants)
+            afichercards(plants)
+            console.log(plants)
+        } else if (tri == "(Z-A)") {
+            triZA(plants)
+            afichercards(plants)
+            console.log(plants)
+        }
+        else if (tri == "Prix-croissant") {
+            tricroissanteprice(plants)
+            afichercards(plants)
+            // console.log(plants);
+
+        } else if (tri == "Prix-decroissant") {
+            tridecroissanteprice(plants)
+            afichercards(plants)
+            // console.log(plants);
+
+        }
+        else if (tri == "Quantité-croissant") {
+            tricroissantequantity(plants)
+            afichercards(plants)
+            // console.log(plants);
+
+        } else if (tri == "Quantité-decroissant") {
+            tridecroissantequantity(plants)
+            afichercards(plants)
+            // console.log(plants);
+
+        }
     })
 }
 tri()
 
-function tricroissante(nbr){
-    let tab =[];
-    plants
+function triAZ(plants) {
+    let result = plants.sort((a, b) => a.name.localeCompare(b.name))
+
+    return result;
+}
+function triZA(plants) {
+    let result = plants.sort((a, b) => b.name.localeCompare(a.name))
+
+    return result;
+}
+function tricroissanteprice(plants) {
+    let result = plants.sort((a, b) => a.price - b.price);
+    return result
+
+}
+function tricroissantequantity(plants) {
+    let result = plants.sort((a, b) => a.quantity - b.quantity);
+    return result
+}
+
+function tridecroissanteprice(plants) {
+    let result = plants.sort((a, b) => b.price - a.price)
+    return result;
+}
+
+function tridecroissantequantity(plants) {
+    let result = plants.sort((a, b) => b.quantity - a.quantity)
+    return result;
 }
